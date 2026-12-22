@@ -2,6 +2,9 @@
 <html lang="ja" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<!-- 今日の作業 (PORTAL · CLEARANCE_COMPASS) 履歴 — 版の表示は LEENAI.init の 1 か所だけ
+  v4.12 (2026-12-22 · D-32 · D-33): 📧 メールの元を MM_PERSON 1 つに — 急ぎ (P1) · 重要 (P2) の 2 区域 · 済 / 急ぎではない / 担当違い = MM_PERSON の自分の項目だけ書く · 情報 · 要約 · フラグ · 未判定 · 担当変更ログ なし · メールボックス書き込み 0
+-->
 <link id="leenaiFavicon" rel="icon">
 <link rel="stylesheet" href="https://mhlee205.github.io/LEENAI_COMMON/v1/leenai-common.css">
 <script src="https://mhlee205.github.io/LEENAI_COMMON/v1/leenai-common.js"></script>
@@ -209,10 +212,10 @@ table.mx td.pol-td{text-align:left;font-weight:600;font-size:11px;position:stick
 .modal th{background:var(--surface2);color:var(--text2);padding:3px 6px;text-align:left;font-size:10px;}
 .modal td{padding:3px 6px;border-bottom:1px solid var(--border);}
 .footer{text-align:center;padding:20px 0;font-size:13px;color:var(--accent);border-top:1px solid var(--border);margin-top:16px;font-weight:600;letter-spacing:1px;}
-/* ── MailPortal (CONTRACT_SEND「今日のメール」v0.12 からそのまま移植 — 直すときは CONTRACT_SEND 側と同じに) ── */
+/* ── MailPortal (v4.12 から MM_PERSON — CONTRACT_SEND「今日のメール」とは別) ── */
 /* テーマ — ライト既定 (画面案の色) / ダーク (CLEARANCE_COMPASS 既定) */
-.mp{--mp-page:#F3F2F1;--mp-surface:#FFFFFF;--mp-text:#201F1E;--mp-text2:#323130;--mp-muted:#605E5C;--mp-line:#D2D0CE;--mp-line2:#E1DFDD;--mp-line3:#EDEBE9;--mp-ctl:#C8C6C4;--mp-subtle:#FAF9F8;--mp-note:#EEF4FB;--mp-confirm:#FFF4CE;--mp-confirm-line:#F1DFA6;--mp-und:#FFF8EC;--mp-rs:#F3F9FF;--mp-rs-line:#C7E0F4;--mp-sel:#DEECF9;--mp-flag:#FDF3F4;--mp-over:#FDE7E9;--mp-accent:#0F5BA8;--mp-accent2:#0B4683;--mp-icon:#A19F9D}
-html[data-theme="dark"] .mp{--mp-page:#14181F;--mp-surface:#1E242E;--mp-text:#E6E9EE;--mp-text2:#C9CED6;--mp-muted:#9AA3AF;--mp-line:#323A47;--mp-line2:#2C3440;--mp-line3:#28303B;--mp-ctl:#465061;--mp-subtle:#232A35;--mp-note:#1F2C3D;--mp-confirm:#3A3220;--mp-confirm-line:#5A4C25;--mp-und:#33291C;--mp-rs:#1C2A3A;--mp-rs-line:#2E4A66;--mp-sel:#24405E;--mp-flag:#3A2226;--mp-over:#4A2228;--mp-accent:#6CB0F2;--mp-accent2:#9CCBF7;--mp-icon:#8A94A3}
+.mp{--mp-page:#F3F2F1;--mp-surface:#FFFFFF;--mp-text:#201F1E;--mp-text2:#323130;--mp-muted:#605E5C;--mp-line:#D2D0CE;--mp-line2:#E1DFDD;--mp-line3:#EDEBE9;--mp-ctl:#C8C6C4;--mp-subtle:#FAF9F8;--mp-note:#EEF4FB;--mp-confirm:#FFF4CE;--mp-confirm-line:#F1DFA6;--mp-rs:#F3F9FF;--mp-rs-line:#C7E0F4;--mp-sel:#DEECF9;--mp-over:#FDE7E9;--mp-accent:#0F5BA8;--mp-accent2:#0B4683;--mp-icon:#A19F9D}
+html[data-theme="dark"] .mp{--mp-page:#14181F;--mp-surface:#1E242E;--mp-text:#E6E9EE;--mp-text2:#C9CED6;--mp-muted:#9AA3AF;--mp-line:#323A47;--mp-line2:#2C3440;--mp-line3:#28303B;--mp-ctl:#465061;--mp-subtle:#232A35;--mp-note:#1F2C3D;--mp-confirm:#3A3220;--mp-confirm-line:#5A4C25;--mp-rs:#1C2A3A;--mp-rs-line:#2E4A66;--mp-sel:#24405E;--mp-over:#4A2228;--mp-accent:#6CB0F2;--mp-accent2:#9CCBF7;--mp-icon:#8A94A3}
 /* 今日のメール — 画面案 MAIL_PORTAL_画面案_Main_v0_1 の配置・文言・色 */
 .mp{font-family:"Segoe UI","Yu Gothic UI","Meiryo","Noto Sans JP",system-ui,sans-serif;background:var(--mp-page);color:var(--mp-text);min-height:calc(100vh - 60px)}
 .mp a{color:var(--mp-accent);cursor:pointer}.mp a:hover{color:var(--mp-accent2)}
@@ -234,12 +237,12 @@ html[data-theme="dark"] .mp{--mp-page:#14181F;--mp-surface:#1E242E;--mp-text:#E6
 .mp-tabs .tabs{display:flex;gap:14px;font-size:14px}
 .mp-tab{border:0;background:transparent;padding:4px 0;cursor:pointer;font-size:14px;color:var(--mp-text);border-bottom:2px solid transparent}
 .mp-tab.on{font-weight:700;border-bottom-color:var(--mp-accent)}
-.mp-tab.und{color:#8A4B00}.mp-tab.und.on{border-bottom-color:#8A4B00}
 .mp-filters{display:flex;flex-wrap:wrap;gap:6px}
 .mp-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--mp-ctl);background:var(--mp-surface);color:var(--mp-text);padding:3px 10px;border-radius:999px;font-size:12px;cursor:pointer;min-height:28px}
 .mp-chip.on{border-color:#1B2A41;background:#1B2A41;color:#FFF}
 .mp-mk{display:inline-block;width:8px;height:8px;flex:none}
 .mp-mk.R{background:#C50F1F;border-radius:50%}.mp-mk.Y{background:#D99A00;border-radius:1px}.mp-mk.G{background:#107C10;border-radius:0;transform:rotate(45deg)}.mp-mk.ALL{background:#8A8886;border-radius:50%}
+.mp-mk.P1{background:#C50F1F;border-radius:50%}.mp-mk.P2{background:#D99A00;border-radius:1px}
 .mp-selbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;border-bottom:1px solid var(--mp-line2);background:var(--mp-subtle)}
 .mp-selbar label{display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer}
 .mp-selbar .r{display:flex;align-items:center;gap:10px}
@@ -251,25 +254,23 @@ html[data-theme="dark"] .mp{--mp-page:#14181F;--mp-surface:#1E242E;--mp-text:#E6
 .mp-ghead{display:flex;align-items:center;gap:6px;padding:3px 12px;background:var(--mp-line3);font-size:12px;font-weight:700;color:var(--mp-text2)}
 .mp-ghead .o{font-weight:400;color:var(--mp-muted)}
 .mp-row{display:flex;align-items:stretch;border-bottom:1px solid var(--mp-line3);background:var(--mp-surface)}
-.mp-row.flag{background:var(--mp-flag)}.mp-row.sel{background:var(--mp-sel)}
-.mp-bar4{width:4px;flex:none}.mp-bar4.R{background:#C50F1F}.mp-bar4.Y{background:#D99A00}.mp-bar4.G{background:#107C10}.mp-bar4.U{background:#8A8886}
+.mp-row.sel{background:var(--mp-sel)}
+.mp-bar4{width:4px;flex:none}.mp-bar4.R{background:#C50F1F}.mp-bar4.Y{background:#D99A00}.mp-bar4.G{background:#107C10}.mp-bar4.U{background:#8A8886}.mp-bar4.P1{background:#C50F1F}.mp-bar4.P2{background:#D99A00}
 .mp-ck{display:flex;align-items:flex-start;padding:6px 0 6px 8px}.mp-ck input{width:16px;height:16px;margin:2px 0 0}
 .mp-body{flex:1;min-width:0;padding:5px 12px 6px 8px;display:flex;flex-direction:column;gap:1px}
 .mp-l1{display:flex;align-items:center;gap:8px}
 .mp-key{font-size:12px;font-weight:700;color:var(--mp-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mp-pat{font-size:11px;color:var(--mp-muted);white-space:nowrap}
-.mp-rep{font-size:11px;color:#0E6B27;white-space:nowrap}
+.mp-sum{flex:0 1 auto;min-width:0;font-size:12px;color:var(--mp-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mp-reason{font-size:11px;color:#8A4B00;white-space:nowrap}
 .mp-time{margin-left:auto;font-size:12px;font-weight:600;color:var(--mp-accent);white-space:nowrap}
-.mp-flagbtn{border:0;background:transparent;padding:2px;margin:-2px -4px -2px 0;cursor:pointer;line-height:0;color:var(--mp-icon)}
-.mp-flagbtn.on{color:#C50F1F}
 .mp-olbtn{flex:none;border:0;background:transparent;padding:2px;margin:-2px 0;cursor:pointer;line-height:0;color:var(--mp-icon)}.mp-olbtn:hover{color:var(--mp-accent)}
 .mp-l2{display:flex;align-items:baseline;gap:8px;min-width:0}
 .mp-sn{font-size:15px;color:var(--mp-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mp-st{font-size:11px;color:var(--mp-muted);white-space:nowrap}
 .mp-own{font-size:11px;color:var(--mp-text2)}
 .mp-l3{display:flex;align-items:center;gap:8px;min-width:0}
-/* メール行 (v0.8) — 1 行目 送信者 (太字) / 2 行目 件名 / 3 行目 要約・区分。太字は 1 行目だけ */
+/* メール行 (v4.12) — 1 行目 送信者 (太字) / 2 行目 件名 / 3 行目 要点 (Summary)・POL・IV・ボタン。太字は 1 行目だけ */
 .mp-sn.b{font-weight:700}
 .mp-subj.n{font-weight:400}
 .mp-key.n{font-weight:400;color:var(--mp-text2)}
@@ -277,14 +278,15 @@ html[data-theme="dark"] .mp{--mp-page:#14181F;--mp-surface:#1E242E;--mp-text:#E6
 .mp-l3 .mp-own.end{flex:0 1 auto;min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mp-subj{flex:0 1 auto;min-width:0;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mp-sbtn{flex:none;border:1px solid var(--mp-ctl);background:var(--mp-surface);color:var(--mp-text2);padding:2px 8px;border-radius:4px;font-size:11px;cursor:pointer}
-.mp-take{flex:none;border:1px solid var(--mp-accent);background:var(--mp-surface);color:var(--mp-accent);padding:3px 10px;border-radius:4px;font-size:12px;font-weight:600;cursor:pointer;min-height:26px}
+.mp-sbtn.pri{border-color:#0F5BA8;background:#0F5BA8;color:#FFF;font-weight:600}
+.mp-l3 .mp-acts{display:flex;gap:4px}
 .mp-rs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px 8px 40px;background:var(--mp-rs);border-bottom:1px solid var(--mp-rs-line);font-size:12px}
 .mp-rs select{font-family:inherit;font-size:12px;padding:3px 6px;border:1px solid var(--mp-ctl);border-radius:4px}
 .mp-rs .rbtn{border:1px solid var(--mp-ctl);background:var(--mp-surface);color:var(--mp-text);padding:2px 9px;border-radius:999px;font-size:12px;cursor:pointer}
 .mp-rs .rbtn.on{border-color:#1B2A41;background:#1B2A41;color:#FFF}
 .mp-rs .end{margin-left:auto;display:flex;gap:6px}
 .mp-info{padding:6px 12px;border-bottom:1px solid var(--mp-line2);font-size:12px;color:var(--mp-muted)}
-.mp-info.und{background:var(--mp-und)}.mp-info.done{background:var(--mp-subtle)}
+.mp-info.done{background:var(--mp-subtle)}
 .mp-empty{padding:32px 12px;text-align:center;color:var(--mp-muted);font-size:13px}
 .mp-done{display:flex;align-items:center;gap:10px;padding:6px 12px;border-bottom:1px solid var(--mp-line3)}
 .mp-done .b{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
@@ -1932,17 +1934,18 @@ function startTool(){
   loadAll();
 }
 
-/* ── MailPortal (CONTRACT_SEND「今日のメール」v0.12 からそのまま移植 — 直すときは CONTRACT_SEND 側と同じに) ── */
+/* ── MailPortal (v4.12 から MM_PERSON (IEYASU_LEENAI) — CONTRACT_SEND「今日のメール」とは別 · メールボックス書き込み 0) ── */
 /* ══════════════════════════════════════════════════════════════
    MailPortal — 今日のメール (版は下の LEENAI.init だけ)
-   - グローバル名は MailPortal 1 つだけ。画面は mount(ルート要素[, {embedded:true}]) で描く — CLEARANCE_COMPASS などに
-     タブとして結合するときは、mpRoot の中身と <style> を移して MailPortal.mount(タブの要素) を呼ぶ。
-     その TOOL の LEENAI.init に graphScopes:['Mail.ReadWrite','Sites.ReadWrite.All'] を足すこと
+   - v4.12 から MM_PERSON (IEYASU_LEENAI) — CONTRACT_SEND「今日のメール」とは別 · メールボックス書き込み 0
+     (v4.11 までは CONTRACT_SEND v0.12 から移植した MAIL_TASKS 版。CONTRACT_SEND 側と同じにする約束はここで終わり)
+   - グローバル名は MailPortal 1 つだけ。画面は mount(ルート要素[, {embedded:true}]) で描く
    - イベントはルート要素の中だけで受ける (結合先の document のクリック処理と干渉しない)
-   - 判定エンジン MAIL_ENGINE が SharePoint リスト MAIL_TASKS に書いた「やること」を表示する
-   - メールボックスへの書き込みは「フラグ (flag) の変更」だけ。移動・削除・送信・既読化はしない
+   - 元 = SharePoint リスト MM_PERSON (MM が作る) の 1 つだけ。急ぎ (Prio P1) · 重要 (P2) の 2 区域
+   - 書き込みは MM_PERSON の自分の項目の State · StateAt · StateBy · NotUrgentAt · NotUrgentBy · Reassign* だけ (eTag 付き)
+     MAIL_TASKS · MAIL_TASKS_ARCHIVE · MAIL_REASSIGN_LOG は読まない・書かない。メールボックスへの書き込みはしない (フラグもなし)
    - 本文プレビュー (v0.10) は開くたびに本人のメールボックスから GET するだけ (保存しない・既読にしない)
-   - 管理者かどうかは共通マスター staff の portal_admin だけで判断 (名前・アドレスをコードに書かない)
+   - 管理者かどうかは共通マスター staff の portal_admin だけで判断 (名前・アドレスをコードに書かない) · 管理者の全員表示は閲覧のみ
    ✦ Powered by LEENAI Automation System
 ══════════════════════════════════════════════════════════════ */
 var MailPortal=(function(){
@@ -1951,22 +1954,16 @@ var ROOT=null;
 function $(id){return ROOT.querySelector('#'+id);}
 var GRAPH='https://graph.microsoft.com/v1.0';
 var SITE_PATH='leenear.sharepoint.com:/sites/leenearsite1';
-var LIST={T:'MAIL_TASKS',A:'MAIL_TASKS_ARCHIVE',L:'MAIL_REASSIGN_LOG'};
+var LIST={P:'MM_PERSON'};   // v4.12: 元はこれ 1 つ (表示名で id を探す)
 var REFRESH_MS=60000;
-var OVER_LIMIT=100;   // 担当者 1 人の未完了がこれを超えたら強調 (DOC-MAIL-01 §2-12)
-var COL={R:{label:'処理',order:'古い順'},Y:{label:'情報',order:'新しい順'},G:{label:'要約',order:'新しい順'}};
-var COL_RANK={R:0,Y:1,G:2};
-/* 相手の種類 — エンジンが書く PartyType (基準実装 party_type の値) の表示名 */
-var PARTY_JA={'선사':'船社','공컨테이너·터미널':'空コン·ターミナル','乙仲·통관':'乙仲·通関','드레이':'ドレー','검사기관':'検査機関',
-  '보험':'保険','판매처·에이전트':'販売先·エージェント','매입처·Packer':'仕入先·Packer','청구·정산 시스템':'請求·精算システム',
-  '기관·공공':'機関·公共','택배·기타 서비스':'宅配·その他','사내':'社内'};
+var OVER_LIMIT=100;   // 担当者 1 人の未処理がこれを超えたら強調 (DOC-MAIL-01 §2-12)
+var COL={P1:{label:'急ぎ',order:'古い順'},P2:{label:'重要',order:'古い順'}};   // 名前は MM 画面と同じ (D-33 ④)
+var COL_RANK={P1:0,P2:1};
+var ST_OPEN='未処理',ST_DONE='済';
 var REASONS=['担当違い','一時代理','その他'];
-/* 役割 — エンジンが書く Role (基準実装 build_tasks の値) の表示名。変更・引受 はポータルが書く日本語 */
-var ROLE_JA={'주':'主','참고':'参考','R0':'R0','미판정':'未判定','To':'宛先'};   // To = R1 (宛先の職員 1 名, エンジン v1.4)
-function roleJa(r){return ROLE_JA[r]||r||'';}
 
 var S={site:null,lists:{},staff:{},order:[],me:null,view:null,tab:'open',filter:'ALL',sel:{},confirming:false,
-  reassign:null,target:'',reason:'担当違い',open:[],und:[],done:[],adminOpen:[],log:[],updatedAt:null,busy:false,adminMode:false,timer:null};
+  reassign:null,target:'',reason:'担当違い',open:[],done:[],pending:[],hidden:0,adminOpen:[],updatedAt:null,busy:false,adminMode:false,timer:null};
 
 /* ── Graph / SharePoint ── */
 async function tok(){var t=await LEENAI.auth.token('graph');if(!t)throw new Error('Graph トークンがありません (再ログインしてください)');return t;}
@@ -1987,12 +1984,14 @@ async function query(k,flt,extra){
   var hdr={Prefer:'HonorNonIndexedQueriesWarningMayFailRandomly'};
   return (await gall(url,hdr)).map(function(it){return {id:it.id,etag:it['@odata.etag']||it.eTag||'',list:k,f:it.fields||{}};});
 }
+/* 書き込み先は MM_PERSON だけ (v4.12) */
 async function patchItem(row,fields,useEtag){
+  if(LIST[row.list]!=='MM_PERSON') throw new Error('書き込み先が MM_PERSON ではありません');
   var hdr=useEtag&&row.etag?{'If-Match':row.etag}:{};
   return gx('PATCH',itemsUrl(row.list)+'/'+row.id+'/fields',fields,hdr);
 }
-/* eTag 付きで保存。412 (版が変わった) なら読み直し、still(現在の値) が真なら新しい eTag でもう一度 —
-   フラグ保存などで版だけ変わった場合は続行し、他の人が担当・状態を変えた本当の衝突だけ止める */
+/* eTag 付きで保存。412 (MM か他の画面が同じ項目を変えた) なら読み直し、still(現在の値) が真なら新しい eTag でもう一度 —
+   版だけ変わった場合は続行し、状態・担当が変わった本当の衝突だけ止める (e.current に今の値) */
 async function patchGuarded(row,fields,still){
   try{return await patchItem(row,fields,true);}
   catch(e){
@@ -2004,18 +2003,11 @@ async function patchGuarded(row,fields,still){
     return await patchItem(row,fields,true);
   }
 }
-async function addLog(fields){return gx('POST',itemsUrl('L'),{fields:fields});}
 
-/* ── Outlook (本人のメールボックス) — 書き込みは flag だけ ── */
+/* ── Outlook (本人のメールボックス) — 読むだけ (v4.12: フラグの書き込みはなし) ── */
 async function findMail(imid){
-  var d=await gx('GET','/me/messages?$filter='+encodeURIComponent('internetMessageId eq '+q(imid))+'&$select=id,webLink,flag&$top=1');
+  var d=await gx('GET','/me/messages?$filter='+encodeURIComponent('internetMessageId eq '+q(imid))+'&$select=id,webLink&$top=1');
   return (d.value||[])[0]||null;
-}
-async function setOutlookFlag(imid,status){   // status: flagged | complete | notFlagged
-  var m=await findMail(imid);
-  if(!m) return false;
-  await gx('PATCH','/me/messages/'+m.id,{flag:{flagStatus:status}});
-  return true;
 }
 async function openInOutlook(imid){
   var w=window.open('about:blank','_blank');
@@ -2028,28 +2020,29 @@ async function openInOutlook(imid){
 
 /* ── 表示用 ── */
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function nm(code){return code==='UNDECIDED'?'未判定':((S.staff[code]||{}).name||code||'—');}
+function nm(code){return (S.staff[code]||{}).name||code||'—';}
 function pad(n){return (n<10?'0':'')+n;}
+/* 時刻は日本時間 (MM の At は UTC ISO) — PC の時間帯に関係なく JST で表示・「今日」を判定 */
+var JST_MS=9*3600000;
+function jst(d){return new Date(d.getTime()+JST_MS);}   // getUTC* で読むと JST の値
 function fmtTime(iso,now){
   if(!iso) return '';
-  var d=new Date(iso),n=now||new Date();
-  var hm=d.getHours()+':'+pad(d.getMinutes());
-  var day=function(x){return x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate();};
+  var d=jst(new Date(iso)),n=jst(now||new Date());
+  if(isNaN(d.getTime())) return '';
+  var hm=d.getUTCHours()+':'+pad(d.getUTCMinutes());
+  var day=function(x){return x.getUTCFullYear()+'-'+x.getUTCMonth()+'-'+x.getUTCDate();};
   if(day(d)===day(n)) return hm;
   var y=new Date(n.getTime()-86400000);
   if(day(d)===day(y)) return '昨日 '+hm;
-  return (d.getMonth()+1)+'/'+d.getDate()+' '+hm;
+  return (d.getUTCMonth()+1)+'/'+d.getUTCDate()+' '+hm;
 }
+function todayStartIso(now){var n=jst(now||new Date());return new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())-JST_MS).toISOString();}
 function keyOf(f){
   var a=[];if(f.Pol)a.push(f.Pol);if(f.InvoiceNo)a.push('IV '+f.InvoiceNo);
-  return a.length?a.join(' · '):'—';
+  return a.join(' · ');
 }
-function domainOf(a){a=String(a||'');return a.indexOf('@')>=0?a.split('@').pop().toLowerCase():'';}
-function partyJa(f){var p=f.PartyType||'';return p?(PARTY_JA[p]||p):'不明 ('+domainOf(f.FromAddress)+')';}
-function todayStartIso(){var d=new Date();d.setHours(0,0,0,0);return d.toISOString();}
 function isAdmin(){return !!(S.me&&S.me.admin);}
-function canAct(){return S.view===S.me.code;}
-function canReassign(){return S.view!=='ALL'&&(S.view===S.me.code||isAdmin());}
+function canAct(){return S.view===S.me.code;}   // 書き込みは本人の項目だけ (管理者も他の人の項目は閲覧のみ · D-33 ③)
 
 /* ── 読み込み ── */
 async function loadMasters(){
@@ -2074,27 +2067,21 @@ async function resolveSite(){
   (await gall('/sites/'+S.site+'/lists?$select=id,displayName')).forEach(function(l){
     Object.keys(LIST).forEach(function(k){if(l.displayName===LIST[k])S.lists[k]=l.id;});
   });
-  ['T','A','L'].forEach(function(k){if(!S.lists[k])throw new Error('SharePoint リスト '+LIST[k]+' がありません');});
+  if(!S.lists.P) throw new Error('SharePoint リスト '+LIST.P+' がありません');
 }
+/* 未処理 = State 未処理 · ReassignTo なし · Prio P1/P2 だけ (返信済 · 参考 · 担当変更中 は一覧に出さない) */
+function openOf(rows){return rows.filter(function(x){return !x.f.ReassignTo&&COL[x.f.Prio];});}
 async function loadData(){
   var v=S.view, t0=todayStartIso();
-  var jobs=[];
-  if(v==='ALL') jobs.push(query('T',"fields/Status eq 'OPEN'"));
-  else jobs.push(query('T',"fields/StaffCode eq "+q(v)+" and fields/Status eq 'OPEN'"));
-  jobs.push(query('T',"fields/StaffCode eq 'UNDECIDED' and fields/Status eq 'OPEN'"));
-  if(v!=='ALL'){
-    jobs.push(query('T',"fields/StaffCode eq "+q(v)+" and fields/Status eq 'DONE'"));
-    jobs.push(query('A',"fields/StaffCode eq "+q(v)+" and fields/CompletedAt ge "+q(t0)));
-  }
+  var jobs=[query('P',(v==='ALL'?'':'fields/Staff eq '+q(v)+' and ')+'fields/State eq '+q(ST_OPEN))];
+  if(v!=='ALL') jobs.push(query('P','fields/Staff eq '+q(v)+' and fields/State eq '+q(ST_DONE)+' and fields/StateAt ge '+q(t0)));
   var r=await Promise.all(jobs);
-  S.open=r[0].filter(function(x){return x.f.StaffCode!=='UNDECIDED';});
-  S.und=r[1];
-  S.done=v==='ALL'?[]:r[2].concat(r[3].filter(function(x){return x.f.Status==='DONE'&&(x.f.CompletedAt||'')>=t0;}));
+  S.open=openOf(r[0]);
+  S.hidden=r[0].filter(function(x){return !COL[x.f.Prio];}).length;   // Prio が P1 · P2 以外 = 表示しない
+  S.pending=v==='ALL'?[]:r[0].filter(function(x){return !!x.f.ReassignTo;});
+  S.done=v==='ALL'?[]:r[1].filter(function(x){return x.f.StateBy===v&&(x.f.StateAt||'')>=t0;});
   if(isAdmin()&&S.adminMode){
-    var a=await Promise.all([v==='ALL'?Promise.resolve(r[0]):query('T',"fields/Status eq 'OPEN'"),
-      gall(itemsUrl('L')+'?$expand=fields&$top=999')]);
-    S.adminOpen=a[0];
-    S.log=a[1].map(function(it){return it.fields||{};}).sort(function(x,y){return (y.At||'')>(x.At||'')?1:(y.At||'')<(x.At||'')?-1:0;}).slice(0,50);
+    S.adminOpen=v==='ALL'?S.open:openOf(await query('P','fields/State eq '+q(ST_OPEN)));
   }
   // 選択・開いたパネルは、まだ存在する行のぶんだけ残す
   var ids={};S.open.forEach(function(x){ids[x.id]=1;});
@@ -2110,33 +2097,32 @@ async function refresh(quiet){
   finally{S.busy=false;}
 }
 
-/* ── 全員表示: InternetMessageId で 1 通 1 行 ── */
+/* ── 全員表示: Imid で 1 通 1 行 ── */
 function groupByMail(rows){
   var m={},out=[];
   rows.forEach(function(x){
-    var k=x.f.InternetMessageId||x.id;
-    if(!m[k]){m[k]={id:'M:'+k,f:x.f,rows:[],c:x.f.Color};out.push(m[k]);}
+    var k=x.f.Imid||x.id;
+    if(!m[k]){m[k]={id:'M:'+k,f:x.f,rows:[],c:x.f.Prio};out.push(m[k]);}
     m[k].rows.push(x);
-    if(COL_RANK[x.f.Color]<COL_RANK[m[k].c]) m[k].c=x.f.Color;   // いちばん急ぐ色
+    if(COL_RANK[x.f.Prio]<COL_RANK[m[k].c]) m[k].c=x.f.Prio;   // いちばん急ぐ方
   });
-  out.forEach(function(g){g.f=Object.assign({},g.f,{Color:g.c});});
+  out.forEach(function(g){g.f=Object.assign({},g.f,{Prio:g.c});});
   return out;
 }
 function visibleRows(){
   var base=S.view==='ALL'?groupByMail(S.open):S.open;
-  return base.filter(function(x){return S.filter==='ALL'||x.f.Color===S.filter;});
+  return base.filter(function(x){return S.filter==='ALL'||x.f.Prio===S.filter;});
 }
 function grouped(rows){
-  return ['R','Y','G'].map(function(c){
-    var rs=rows.filter(function(x){return x.f.Color===c;}).sort(function(a,b){
-      var A=a.f.ReceivedAt||'',B=b.f.ReceivedAt||'';return c==='R'?(A<B?-1:A>B?1:0):(A>B?-1:A<B?1:0);});
+  return ['P1','P2'].map(function(c){
+    var rs=rows.filter(function(x){return x.f.Prio===c;}).sort(function(a,b){
+      var A=a.f.At||'',B=b.f.At||'';return A<B?-1:A>B?1:0;});   // 2 区域とも古い順
     return {c:c,rows:rs};
   }).filter(function(g){return g.rows.length;});
 }
-function countsOf(rows){var n={ALL:rows.length,R:0,Y:0,G:0};rows.forEach(function(x){n[x.f.Color]=(n[x.f.Color]||0)+1;});return n;}
+function countsOf(rows){var n={ALL:rows.length,P1:0,P2:0};rows.forEach(function(x){n[x.f.Prio]=(n[x.f.Prio]||0)+1;});return n;}
 
 /* ── 描画 ── */
-var FLAG_SVG='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 15V2M3 2.5h8.5l-2 3 2 3H3" fill="FILL" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"></path></svg>';
 var OL_SVG='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2L7.5 8.5M12 9.5V14H2V4h4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"></path></svg>';
 function olBtn(imid){return '<button class="mp-olbtn" data-act="outlook" data-imid="'+esc(imid)+'" aria-label="Outlook で開く" title="Outlook で開く">'+OL_SVG+'</button>';}
 function render(){
@@ -2159,16 +2145,14 @@ function renderPanel(){
   var openBase=S.view==='ALL'?groupByMail(S.open):S.open;
   var n=countsOf(openBase);
   var h='<div class="mp-tabs"><div class="tabs">'
-    +'<button class="mp-tab'+(S.tab==='open'?' on':'')+'" data-act="tab" data-v="open">未完了 '+n.ALL+'</button>'
-    +'<button class="mp-tab'+(S.tab==='done'?' on':'')+'" data-act="tab" data-v="done">今日完了 '+S.done.length+'</button>'
-    +'<button class="mp-tab und'+(S.tab==='und'?' on':'')+'" data-act="tab" data-v="und">未判定 (全員) '+S.und.length+'</button></div>';
+    +'<button class="mp-tab'+(S.tab==='open'?' on':'')+'" data-act="tab" data-v="open">未処理 '+n.ALL+'</button>'
+    +'<button class="mp-tab'+(S.tab==='done'?' on':'')+'" data-act="tab" data-v="done">今日完了 '+S.done.length+'</button></div>';
   if(S.tab==='open'){
-    h+='<div class="mp-filters">'+[['ALL','すべて'],['R','処理'],['Y','情報'],['G','要約']].map(function(o){
+    h+='<div class="mp-filters">'+[['ALL','すべて'],['P1','急ぎ'],['P2','重要']].map(function(o){
       return '<button class="mp-chip'+(S.filter===o[0]?' on':'')+'" data-act="filter" data-v="'+o[0]+'"><span class="mp-mk '+o[0]+'"></span>'+o[1]+' '+(n[o[0]]||0)+'</button>';}).join('')+'</div>';
   }
   h+='</div>';
   if(S.tab==='open') h+=renderOpen();
-  else if(S.tab==='und') h+=renderUnd();
   else h+=renderDone();
   p.innerHTML=h;
 }
@@ -2180,15 +2164,14 @@ function renderOpen(){
     var all=vis.length>0&&selIds.length===vis.length;
     h+='<div class="mp-selbar"><label><input type="checkbox" data-act="selall"'+(all?' checked':'')+' style="width:16px;height:16px">表示中をすべて選択</label>'
       +'<div class="r"><span style="font-size:12px;color:#605E5C">'+selIds.length+'件 選択</span>'
-      +'<button class="mp-btn" data-act="flagsel"'+(selIds.length?'':' disabled')+'>フラグ</button>'
-      +'<button class="mp-btn pri" data-act="askdone"'+(selIds.length?'':' disabled')+'>完了にする</button></div></div>';
+      +'<button class="mp-btn pri" data-act="askdone"'+(selIds.length?'':' disabled')+'>済にする</button></div></div>';
   } else {
-    h+='<div class="mp-note">'+(S.view==='ALL'?'全員の未完了を表示中 — 1 通 1 行・担当者を表示 (閲覧のみ。完了・フラグは各担当者が操作)'
-      :'選択した担当者の未完了を表示中 — 完了・フラグは本人のみ。「担当変更」は管理者も可')+'</div>';
+    h+='<div class="mp-note">'+(S.view==='ALL'?'全員の未処理を表示中 — 1 通 1 行・担当者を表示 (閲覧のみ。済・担当違いは各担当者が操作)'
+      :'選択した担当者の未処理を表示中 — 閲覧のみ (済・担当違いは本人が操作)')+'</div>';
   }
   if(S.confirming&&selIds.length){
-    h+='<div class="mp-confirm"><span>'+selIds.length+'件を完了にします (当日中は「今日完了」から戻せます)</span><div style="display:flex;gap:6px">'
-      +'<button class="mp-btn" data-act="canceldone">キャンセル</button><button class="mp-btn pri" data-act="dodone">完了にする</button></div></div>';
+    h+='<div class="mp-confirm"><span>'+selIds.length+'件を済にします (「今日完了」から戻せます)</span><div style="display:flex;gap:6px">'
+      +'<button class="mp-btn" data-act="canceldone">キャンセル</button><button class="mp-btn pri" data-act="dodone">済にする</button></div></div>';
   }
   grouped(vis).forEach(function(g){
     h+='<div class="mp-ghead"><span class="mp-mk '+g.c+'"></span>'+COL[g.c].label+' '+g.rows.length+'<span class="o"> — '+COL[g.c].order+'</span></div>';
@@ -2198,25 +2181,23 @@ function renderOpen(){
   return h;
 }
 function rowHtml(x,act){
-  var f=x.f, fl=!!f.Flagged;
-  var role=S.view==='ALL'?'—':roleJa(f.Role);
-  var h='<div class="mp-row'+(S.sel[x.id]?' sel':(fl&&act?' flag':''))+(pvIs('O',x.id)?' pv':'')+'" data-pv="O" data-id="'+esc(x.id)+'"><div class="mp-bar4 '+esc(f.Color)+'"></div>';
+  var f=x.f, k=keyOf(f);
+  var h='<div class="mp-row'+(S.sel[x.id]?' sel':'')+(pvIs('O',x.id)?' pv':'')+'" data-pv="O" data-id="'+esc(x.id)+'"><div class="mp-bar4 '+esc(f.Prio)+'"></div>';
   if(act) h+='<div class="mp-ck"><input type="checkbox" aria-label="選択" data-act="sel" data-id="'+esc(x.id)+'"'+(S.sel[x.id]?' checked':'')+'></div>';
-  // 1 行目: 送信者 (太字)・相手の種類・時刻・フラグ
-  h+='<div class="mp-body"><div class="mp-l1"><span class="mp-sn b">'+esc(f.FromName||f.FromAddress)+'</span><span class="mp-st">'+esc(partyJa(f))+'</span>';
-  h+='<span class="mp-time">'+esc(fmtTime(f.ReceivedAt))+'</span>'+olBtn(f.InternetMessageId);
-  if(act){var lb=fl?'フラグを外す (Outlook にも反映)':'フラグを付ける (Outlook にも反映)';
-    h+='<button class="mp-flagbtn'+(fl?' on':'')+'" data-act="flag" data-id="'+esc(x.id)+'" aria-label="'+lb+'" title="'+lb+'">'+FLAG_SVG.replace('FILL',fl?'#C50F1F':'none')+'</button>';}
-  // 2 行目: 件名 (押すとプレビュー — Outlook は 1 行目のボタン, v0.11)
-  h+='</div><div class="mp-l2"><a class="mp-subj n">'+esc(f.Subject||'(件名なし)')+'</a></div>';
-  // 3 行目: 要約・区分 (POL・IV · パターン・役割 · 返信済) · 担当変更
-  h+='<div class="mp-l3"><span class="mp-key n">'+esc(keyOf(f))+'</span><span class="mp-pat">'+esc(f.PatternId)+' · '+esc(role)+'</span>';
-  if(f.RepliedBy) h+='<span class="mp-rep">返信済 '+esc(nm(f.RepliedBy))+' '+esc(fmtTime(f.RepliedAt))+'</span>';
-  if(canReassign()) h+='<button class="mp-sbtn end" data-act="rsopen" data-id="'+esc(x.id)+'">担当変更</button>';
-  // 全員表示の担当は 3 行目の右寄せ (v0.9 — 1 行減らす)
-  if(S.view==='ALL') h+='<span class="mp-own end">担当: '+esc(x.rows.map(function(r){return nm(r.f.StaffCode)+'('+roleJa(r.f.Role)+')';}).join('・'))+'</span>';
+  // 1 行目: 送信者 (太字) + ドメイン・時刻 (JST)・Outlook で開く
+  h+='<div class="mp-body"><div class="mp-l1"><span class="mp-sn b">'+esc(f.FromName||f.FromDomain||'—')+'</span>'+(f.FromDomain?'<span class="mp-st">'+esc(f.FromDomain)+'</span>':'');
+  h+='<span class="mp-time">'+esc(fmtTime(f.At))+'</span>'+olBtn(f.Imid);
+  // 2 行目: 件名 (押すとプレビュー)
+  h+='</div><div class="mp-l2"><a class="mp-subj n">'+esc(f.Subj||'(件名なし)')+'</a></div>';
+  // 3 行目: 要点 (Summary) + POL・IV · 済 · 急ぎではない · 担当違い
+  h+='<div class="mp-l3"><span class="mp-sum">'+esc(f.Summary||'')+'</span>'+(k?'<span class="mp-key n">'+esc(k)+'</span>':'');
+  if(act) h+='<span class="end mp-acts"><button class="mp-sbtn pri" data-act="rowdone" data-id="'+esc(x.id)+'">済</button>'
+    +'<button class="mp-sbtn" data-act="rownu" data-id="'+esc(x.id)+'">急ぎではない</button>'
+    +'<button class="mp-sbtn" data-act="rsopen" data-id="'+esc(x.id)+'">担当違い</button></span>';
+  // 全員表示の担当は 3 行目の右寄せ
+  if(S.view==='ALL') h+='<span class="mp-own end">担当: '+esc(x.rows.map(function(r){return nm(r.f.Staff);}).join('・'))+'</span>';
   h+='</div></div></div>';
-  if(S.reassign===x.id&&canReassign()) h+=reassignHtml(x);
+  if(S.reassign===x.id&&act) h+=reassignHtml(x);
   return h;
 }
 function reassignTargets(){return S.order.filter(function(c){return c!==S.view&&S.staff[c].active&&!S.staff[c].admin;});}
@@ -2228,150 +2209,98 @@ function reassignHtml(x){
     +'<span style="color:#605E5C">理由</span>'+REASONS.map(function(r){return '<button class="rbtn'+(S.reason===r?' on':'')+'" data-act="reason" data-v="'+r+'">'+r+'</button>';}).join('')
     +'<span class="end"><button class="mp-btn" data-act="rscancel">キャンセル</button><button class="mp-btn pri" data-act="rsdo" data-id="'+esc(x.id)+'">移す</button></span></div>';
 }
-function renderUnd(){
-  var h='<div class="mp-info und">担当が自動で決まらなかったメール (全員に表示)。自分の仕事なら「担当する」— 自分の未完了に移り、他の人の一覧からは消えます</div>';
-  undSorted().forEach(function(x){
-    var f=x.f;
-    h+='<div class="mp-row'+(pvIs('U',x.id)?' pv':'')+'" data-pv="U" data-id="'+esc(x.id)+'"><div class="mp-bar4 U"></div><div class="mp-body" style="padding-left:12px">'
-      +'<div class="mp-l1"><span class="mp-sn b">'+esc(f.FromName||f.FromAddress)+'</span><span class="mp-st">'+esc(partyJa(f))+'</span><span class="mp-time">'+esc(fmtTime(f.ReceivedAt))+'</span>'+olBtn(f.InternetMessageId)+'</div>'
-      +'<div class="mp-l2"><a class="mp-subj n">'+esc(f.Subject||'(件名なし)')+'</a></div>'
-      +'<div class="mp-l3"><span class="mp-key n">'+esc(keyOf(f))+'</span><span class="mp-reason">'+esc(f.UndecidedReason||'その他')+'</span>'
-      +'<button class="mp-take end" data-act="take" data-id="'+esc(x.id)+'">担当する</button></div></div></div>';
-  });
-  if(!S.und.length) h+='<div class="mp-empty">未判定のメールはありません。</div>';
-  return h;
-}
 function renderDone(){
-  var h='<div class="mp-info done">今日完了にしたメール — 間違えたものは「戻す」(当日分のみ)</div>';
+  var h='<div class="mp-info done">今日「済」にしたメール — 間違えたものは「戻す」</div>';
   doneSorted().forEach(function(x){
-    var f=x.f;
-    h+='<div class="mp-done'+(pvIs('D',x.list+':'+x.id)?' pv':'')+'" data-pv="D" data-id="'+esc(x.list+':'+x.id)+'"><div class="b"><span style="font-weight:700">'+esc(keyOf(f))+' <span style="font-weight:400;color:#605E5C">· '+esc((COL[f.Color]||{}).label||'')+' · 完了 '+esc(fmtTime(f.CompletedAt))+'</span></span>'
-      +'<span class="s">'+esc(f.FromName||f.FromAddress)+' — '+esc(f.Subject)+'</span></div>'
-      +olBtn(f.InternetMessageId)+(canAct()?'<button class="mp-btn" data-act="restore" data-id="'+esc(x.list+':'+x.id)+'">戻す</button>':'')+'</div>';
+    var f=x.f,k=keyOf(f);
+    h+='<div class="mp-done'+(pvIs('D',x.id)?' pv':'')+'" data-pv="D" data-id="'+esc(x.id)+'"><div class="b"><span style="font-weight:700">'+esc(k||f.FromName||'—')+' <span style="font-weight:400;color:#605E5C">· '+esc((COL[f.Prio]||{}).label||'')+(f.NotUrgentAt?' · 急ぎではない':'')+' · 済 '+esc(fmtTime(f.StateAt))+'</span></span>'
+      +'<span class="s">'+esc(f.FromName||f.FromDomain)+' — '+esc(f.Subj)+'</span></div>'
+      +olBtn(f.Imid)+(canAct()?'<button class="mp-btn" data-act="restore" data-id="'+esc(x.id)+'">戻す</button>':'')+'</div>';
   });
-  if(!S.done.length) h+='<div class="mp-empty">今日完了にしたメールはまだありません。</div>';
+  if(!S.done.length) h+='<div class="mp-empty">今日「済」にしたメールはまだありません。</div>';
+  if(S.pending.length){
+    h+='<div class="mp-info">担当変更 処理中 '+S.pending.length+'件 (新しい担当者の一覧に移るまで最大 10 分)</div>';
+    S.pending.forEach(function(x){
+      var f=x.f;
+      h+='<div class="mp-done"><div class="b"><span class="s">'+esc(f.FromName||f.FromDomain)+' — '+esc(f.Subj)+'</span>'
+        +'<span style="color:#605E5C">→ '+esc(nm(f.ReassignTo))+' · '+esc(f.ReassignReason||'')+'</span></div></div>';
+    });
+  }
   return h;
 }
 function renderAdmin(){
-  var rows=S.adminOpen.filter(function(x){return x.f.StaffCode!=='UNDECIDED';});
+  var rows=S.adminOpen;
   var per={};
-  rows.forEach(function(x){var c=x.f.StaffCode;per[c]=per[c]||{R:0,Y:0,G:0,n:0,old:''};per[c][x.f.Color]=(per[c][x.f.Color]||0)+1;per[c].n++;
-    if(!per[c].old||(x.f.ReceivedAt||'')<per[c].old)per[c].old=x.f.ReceivedAt||'';});
+  rows.forEach(function(x){var c=x.f.Staff;per[c]=per[c]||{P1:0,P2:0,n:0,old:''};per[c][x.f.Prio]=(per[c][x.f.Prio]||0)+1;per[c].n++;
+    if(!per[c].old||(x.f.At||'')<per[c].old)per[c].old=x.f.At||'';});
   var codes=Object.keys(per).sort(function(a,b){return per[b].n-per[a].n;});
   var over=codes.filter(function(c){return per[c].n>OVER_LIMIT;});
-  var mails={};rows.forEach(function(x){mails[x.f.InternetMessageId]=1;});
-  var h='<div class="mp-card"><h3>全員の未完了 · 未判定 · '+OVER_LIMIT+'件超の担当者</h3><div class="mp-kpi">'
-    +'<div><b>'+Object.keys(mails).length+'</b><span>未完了メール (1 通 1 件)</span></div>'
-    +'<div><b>'+rows.length+'</b><span>未完了 (担当者ごとの行)</span></div>'
-    +'<div><b>'+S.und.length+'</b><span>未判定</span></div>'
+  var mails={};rows.forEach(function(x){mails[x.f.Imid||x.id]=1;});
+  var p1=rows.filter(function(x){return x.f.Prio==='P1';}).length;
+  var h='<div class="mp-card"><h3>全員の未処理 · '+OVER_LIMIT+'件超の担当者 (閲覧のみ)</h3><div class="mp-kpi">'
+    +'<div><b>'+Object.keys(mails).length+'</b><span>未処理メール (1 通 1 件)</span></div>'
+    +'<div><b>'+rows.length+'</b><span>未処理 (担当者ごとの行)</span></div>'
+    +'<div><b>'+p1+'</b><span>急ぎ (担当者ごとの行)</span></div>'
     +'<div class="'+(over.length?'warn':'')+'"><b>'+over.length+'</b><span>'+OVER_LIMIT+'件超の担当者'+(over.length?' — '+esc(over.map(nm).join('・')):'')+'</span></div></div></div>';
-  h+='<div class="mp-card"><h3>担当者別 (行をクリック → その人の古い順の一覧)</h3><table class="mp-tbl"><tr><th>担当者</th><th>処理</th><th>情報</th><th>要約</th><th>合計</th><th>最も古い</th></tr>'
-    +codes.map(function(c){var v=per[c];return '<tr class="click'+(v.n>OVER_LIMIT?' over':'')+'" data-act="adminpick" data-v="'+esc(c)+'"><td>'+esc(nm(c))+'</td><td class="n">'+v.R+'</td><td class="n">'+v.Y+'</td><td class="n">'+v.G+'</td><td class="n">'+v.n+'</td><td>'+esc(fmtTime(v.old))+'</td></tr>';}).join('')
-    +(codes.length?'':'<tr><td colspan="6">未完了はありません。</td></tr>')+'</table></div>';
-  h+='<div class="mp-card"><h3>未判定の待ち行列 ('+S.und.length+')</h3><table class="mp-tbl"><tr><th>受信</th><th>理由</th><th>送信者</th><th>相手</th><th>件名</th></tr>'
-    +S.und.slice().sort(function(a,b){return (a.f.ReceivedAt||'')<(b.f.ReceivedAt||'')?-1:1;}).map(function(x){var f=x.f;return '<tr><td>'+esc(fmtTime(f.ReceivedAt))+'</td><td>'+esc(f.UndecidedReason||'その他')+'</td><td>'+esc(f.FromName||f.FromAddress)+'</td><td>'+esc(partyJa(f))+'</td><td>'+esc(f.Subject)+'</td></tr>';}).join('')
-    +'</table></div>';
-  h+='<div class="mp-card"><h3>担当変更ログ (最近 50 件)</h3><table class="mp-tbl"><tr><th>日時</th><th>操作</th><th>変更前</th><th>変更後</th><th>理由</th><th>パターン</th><th>相手</th><th>番号</th><th>変更者</th></tr>'
-    +S.log.map(function(l){return '<tr><td>'+esc(fmtTime(l.At))+'</td><td>'+(l.Action==='TAKE'?'引受':'担当変更')+'</td><td>'+esc(nm(l.FromStaff))+'</td><td>'+esc(nm(l.ToStaff))+'</td><td>'+esc(l.Reason)+'</td><td>'+esc(l.PatternId)+'</td><td>'+esc(PARTY_JA[l.PartyType]||l.PartyType||l.FromDomain)+'</td><td>'+esc(keyOf(l))+'</td><td>'+esc(nm(l.ByStaff))+'</td></tr>';}).join('')
-    +(S.log.length?'':'<tr><td colspan="9">記録はまだありません。</td></tr>')+'</table></div>';
+  h+='<div class="mp-card"><h3>担当者別 (行をクリック → その人の古い順の一覧 · 閲覧のみ)</h3><table class="mp-tbl"><tr><th>担当者</th><th>急ぎ</th><th>重要</th><th>合計</th><th>最も古い</th></tr>'
+    +codes.map(function(c){var v=per[c];return '<tr class="click'+(v.n>OVER_LIMIT?' over':'')+'" data-act="adminpick" data-v="'+esc(c)+'"><td>'+esc(nm(c))+'</td><td class="n">'+v.P1+'</td><td class="n">'+v.P2+'</td><td class="n">'+v.n+'</td><td>'+esc(fmtTime(v.old))+'</td></tr>';}).join('')
+    +(codes.length?'':'<tr><td colspan="5">未処理はありません。</td></tr>')+'</table></div>';
   $('mpAdmin').innerHTML=h;
 }
 
-/* ── 操作 ── */
+/* ── 操作 (書き込み = MM_PERSON の自分の項目だけ · eTag 付き) ── */
 function rowById(id){return S.open.find(function(x){return x.id===id;});}
-async function doFlag(ids){
-  var errs=0;
+function errText(e){return e.status===412?'他の画面 (MM など) が先に変更しました':e.message;}
+/* 済の本体 — 一括 (completeSelected) · 行の「済」「急ぎではない」 · プレビューで同じ保存。nu = 急ぎではない (State も 済 · D-32) */
+async function completeIds(ids,nu){
+  var now=new Date().toISOString(),me=S.me.code,errs=[];
   for(var i=0;i<ids.length;i++){
-    var x=rowById(ids[i]);if(!x)continue;
-    var on=!x.f.Flagged;
+    var x=rowById(ids[i]);if(!x||x.f.Staff!==me)continue;
+    var fields={State:ST_DONE,StateAt:now,StateBy:me};
+    if(nu){fields.NotUrgentAt=now;fields.NotUrgentBy=me;}
     try{
-      var found=await setOutlookFlag(x.f.InternetMessageId,on?'flagged':'notFlagged');
-      if(!found) LEENAI.toast('Outlook にこのメールが見つかりません (リストのフラグのみ変更)','warn');
-      await patchItem(x,{Flagged:on});
-      x.f.Flagged=on;
-    }catch(e){errs++;}
-  }
-  if(errs) LEENAI.toast(errs+'件 フラグを変更できませんでした','danger');
-  render();
-  await refresh(true);
-}
-async function flagSelected(){
-  var ids=visibleRows().filter(function(x){return S.sel[x.id]&&!x.f.Flagged;}).map(function(x){return x.id;});
-  S.sel={};await doFlag(ids);
-}
-/* 完了の本体 — 一括 (completeSelected) とプレビューの「完了」で同じ保存 (v0.10 で切り出しただけ) */
-async function completeIds(ids){
-  var now=new Date().toISOString(),errs=[];
-  for(var i=0;i<ids.length;i++){
-    var x=rowById(ids[i]);if(!x)continue;
-    try{
-      if(x.f.Flagged){try{await setOutlookFlag(x.f.InternetMessageId,'complete');}catch(e){}}
-      await patchGuarded(x,{Status:'DONE',CompletedAt:now,CompletedBy:S.me.code},function(c){return c.StaffCode===x.f.StaffCode&&c.Status==='OPEN';});
-    }catch(e){errs.push(e.status===412?'他の人が先に変更しました':e.message);}
+      await patchGuarded(x,fields,function(c){return c.Staff===me&&c.State===ST_OPEN;});
+    }catch(e){errs.push(errText(e));}
   }
   return errs;
 }
 async function completeSelected(){
+  if(!canAct()) return;
   var ids=visibleRows().filter(function(x){return S.sel[x.id];}).map(function(x){return x.id;});
   var errs=await completeIds(ids);
   S.sel={};S.confirming=false;
-  if(errs.length) LEENAI.toast(errs.length+'件 完了にできませんでした: '+errs[0],'danger');
-  else LEENAI.toast(ids.length+'件を完了にしました','ok');
+  if(errs.length) LEENAI.toast(errs.length+'件 済にできませんでした: '+errs[0],'danger');
+  else LEENAI.toast(ids.length+'件を済にしました','ok');
   await refresh(true);
 }
-async function restore(key){
-  var p=key.split(':'),x=S.done.find(function(d){return d.list===p[0]&&d.id===p[1];});
-  if(!x) return;
+async function completeOne(id,nu){
+  if(!canAct()) return;
+  var errs=await completeIds([id],nu);
+  if(errs.length) LEENAI.toast((nu?'急ぎではないにできませんでした: ':'済にできませんでした: ')+errs[0],'danger');
+  else LEENAI.toast((nu?'急ぎではない (済) にしました':'済にしました')+' (今日完了から戻せます)','ok');
+  await refresh(true);
+}
+async function restore(id){
+  var x=S.done.find(function(d){return d.id===id;});
+  if(!x||!canAct()) return;
+  var me=S.me.code,fields={State:ST_OPEN,StateAt:new Date().toISOString(),StateBy:me};
+  if(x.f.NotUrgentAt||x.f.NotUrgentBy){fields.NotUrgentAt=null;fields.NotUrgentBy=null;}
   try{
-    var st=function(c){return c.StaffCode===x.f.StaffCode&&c.Status==='DONE';};
-    if(x.list==='T') await patchGuarded(x,{Status:'OPEN',CompletedAt:null,CompletedBy:null},st);
-    else await patchGuarded(x,{Status:'RESTORE'},st);   // 保管側はエンジンが作業用に戻す
-    if(x.f.Flagged){try{await setOutlookFlag(x.f.InternetMessageId,'flagged');}catch(e){}}
-    LEENAI.toast(x.list==='T'?'戻しました':'戻しました (反映まで最大 2 分)','ok');
-  }catch(e){LEENAI.toast(e.status===412?'他の人が先に変更しました。更新してください':'戻せません: '+e.message,'danger');}
+    await patchGuarded(x,fields,function(c){return c.State===ST_DONE&&c.StateBy===me;});
+    LEENAI.toast('戻しました','ok');
+  }catch(e){LEENAI.toast(e.status===412?'他の画面 (MM など) が先に変更しました。更新してください':'戻せません: '+e.message,'danger');}
   await refresh(true);
 }
-function logFields(x,action,from,to,reason){
-  var f=x.f;
-  return {At:new Date().toISOString(),Action:action,FromStaff:from,ToStaff:to,ByStaff:S.me.code,Reason:reason,
-    InternetMessageId:(f.InternetMessageId||'').slice(0,255),ConversationId:(f.ConversationId||'').slice(0,255),
-    PatternId:f.PatternId||'',Color:f.Color||'',Role:f.Role||'',FromAddress:f.FromAddress||'',FromDomain:domainOf(f.FromAddress),
-    PartyType:f.PartyType||'',Subject:(f.Subject||'').slice(0,255),Pol:f.Pol||'',InvoiceNo:f.InvoiceNo||'',BuyerName:f.BuyerName||'',
-    EngineVersion:f.EngineVersion||'',RefVersion:f.RefVersion||''};
-}
-/* 移す先が同じメールの行をもう持っていれば、新しく作らず元の行だけ片付ける (削除 — 記録はログに残る) */
-async function moveRow(x,to,role,action,reason){
-  var same=await query('T',"fields/InternetMessageId eq "+q(x.f.InternetMessageId)+" and fields/StaffCode eq "+q(to));
-  var from=x.f.StaffCode;
-  if(same.some(function(r){return r.f.Status==='OPEN';})){
-    await gx('DELETE',itemsUrl('T')+'/'+x.id,undefined,x.etag?{'If-Match':x.etag}:{});
-  } else {
-    await patchGuarded(x,{StaffCode:to,Role:role,ReassignedFrom:from,ReassignedAt:new Date().toISOString(),Flagged:false,
-      Title:((x.f.PatternId||'')+' '+to).trim()},function(c){return c.StaffCode===from&&c.Status==='OPEN';});
-  }
-  await addLog(logFields(x,action,from,to,reason));
-}
+/* 担当違い — MM_PERSON の Reassign* 4 欄だけ書く。新しい担当の項目は MM が作り、元の項目は MM が 済 で閉じる */
 async function doReassign(id){
-  var x=rowById(id);if(!x||!S.target) return;
+  var x=rowById(id);if(!x||!S.target||!canAct()) return;
+  var me=S.me.code,to=S.target;
   try{
-    await moveRow(x,S.target,'変更','REASSIGN',S.reason);
-    LEENAI.toast(nm(S.target)+' さんに移しました','ok');
+    await patchGuarded(x,{ReassignTo:to,ReassignReason:S.reason,ReassignBy:me,ReassignAt:new Date().toISOString()},
+      function(c){return c.Staff===me&&!c.ReassignTo&&c.State===ST_OPEN;});
+    LEENAI.toast(nm(to)+' さんへの担当変更を受け付けました (移るまで最大 10 分)','ok');
     S.reassign=null;
-  }catch(e){LEENAI.toast(e.status===412?'他の人が先に変更しました。更新してください':'担当変更できません: '+e.message,'danger');}
-  await refresh(true);
-}
-async function take(id){
-  var x=S.und.find(function(u){return u.id===id;});if(!x) return;
-  try{
-    await moveRow(x,S.me.code,'引受','TAKE','未判定引受');
-    LEENAI.toast('担当しました — 「未完了」に移りました','ok');
-  }catch(e){
-    if(e.status===412){
-      var cur=e.current||null;
-      if(!cur){try{cur=(await gx('GET',itemsUrl('T')+'/'+x.id+'?$expand=fields')).fields;}catch(_){}}
-      LEENAI.toast(cur&&cur.StaffCode&&cur.StaffCode!=='UNDECIDED'?'すでに'+nm(cur.StaffCode)+'さんが担当しました':'他の人が先に変更しました','warn');
-    } else LEENAI.toast('担当できません: '+e.message,'danger');
-  }
+  }catch(e){LEENAI.toast(e.status===412?'他の画面 (MM など) が先に変更しました。更新してください':'担当変更できません: '+e.message,'danger');}
   await refresh(true);
 }
 
@@ -2384,16 +2313,15 @@ var PV_CACHE_MAX=30;
 var PV_CSP="default-src 'none'; img-src data: cid:; style-src 'unsafe-inline'";
 var PV={kind:'',id:'',f:null,msg:null,state:'',err:'',ext:false,gone:false,busy:false,doc:'',cache:new Map(),el:null};
 function pvIs(kind,id){return PV.kind===kind&&PV.id===id;}
-function undSorted(){return S.und.slice().sort(function(a,b){return (b.f.ReceivedAt||'')>(a.f.ReceivedAt||'')?1:-1;});}
-function doneSorted(){return S.done.slice().sort(function(a,b){return (b.f.CompletedAt||'')>(a.f.CompletedAt||'')?1:-1;});}
-function pvId(kind,x){return kind==='D'?x.list+':'+x.id:x.id;}
-/* 画面と同じ並び (未完了 = 色の区域ごと・絞り込み後 / 未判定 / 今日完了) */
+function doneSorted(){return S.done.slice().sort(function(a,b){return (b.f.StateAt||'')>(a.f.StateAt||'')?1:-1;});}
+function pvId(kind,x){return x.id;}
+/* 画面と同じ並び (未処理 = 急ぎ・重要の区域ごと・絞り込み後 / 今日完了) */
 function pvList(kind){
   if(kind==='O'){var out=[];grouped(visibleRows()).forEach(function(g){out=out.concat(g.rows);});return out;}
-  return kind==='U'?undSorted():doneSorted();
+  return doneSorted();
 }
 function pvFind(kind,id){
-  var rows=kind==='O'?(S.view==='ALL'?groupByMail(S.open):S.open):kind==='U'?S.und:S.done;
+  var rows=kind==='O'?(S.view==='ALL'?groupByMail(S.open):S.open):S.done;
   return rows.find(function(x){return pvId(kind,x)===id;})||null;
 }
 function pvRowEl(kind,id){
@@ -2451,7 +2379,7 @@ function pvStep(d){
   pvOpen(PV.kind,pvId(PV.kind,list[j]));
   var r=pvRowEl(PV.kind,PV.id);if(r&&r.scrollIntoView)r.scrollIntoView({block:'nearest'});
 }
-/* 更新 (60 秒・操作後) のたびに: 行がまだあるか・フラグなどを見出しにだけ反映 (iframe はそのまま) */
+/* 更新 (60 秒・操作後) のたびに: 行がまだあるかを見出しにだけ反映 (iframe はそのまま) */
 function pvSync(){
   if(!PV.kind) return;
   var x=pvFind(PV.kind,PV.id);
@@ -2472,7 +2400,7 @@ async function pvFetch(imid){
   return m;
 }
 async function pvLoad(){
-  var kind=PV.kind,id=PV.id,imid=(PV.f||{}).InternetMessageId;
+  var kind=PV.kind,id=PV.id,imid=(PV.f||{}).Imid;
   if(!imid){PV.state='none';pvHead();pvBody();return;}
   if(PV.cache.has(imid)){var c=PV.cache.get(imid);PV.cache.delete(imid);PV.cache.set(imid,c);PV.msg=c;PV.state='ok';pvHead();pvBody();return;}
   PV.state='loading';pvBody();
@@ -2517,13 +2445,13 @@ function pvPeople(list){
 function fmtSize(n){n=+n||0;return n<1024?n+' B':n<1048576?Math.round(n/1024)+' KB':(n/1048576).toFixed(1)+' MB';}
 function pvHead(){
   var hd=$('mpPvHead');if(!hd||!PV.kind) return;
-  var f=PV.f||{},m=PV.state==='ok'?PV.msg:null,im=esc(f.InternetMessageId);
-  var fa=m&&m.from?m.from.emailAddress||{}:{name:f.FromName,address:f.FromAddress};
+  var f=PV.f||{},m=PV.state==='ok'?PV.msg:null,im=esc(f.Imid);
+  var fa=m&&m.from?m.from.emailAddress||{}:{name:f.FromName||f.FromDomain,address:''};
   var h='<div class="mp-pv-l1"><span class="mp-pv-from">'+esc(fa.name||fa.address||'—')+'</span>'
     +(fa.name&&fa.address?'<span class="mp-pv-addr">'+esc(fa.address)+'</span>':'')
-    +'<span class="mp-time">'+esc(fmtTime(m?m.receivedDateTime:f.ReceivedAt))+'</span>'
+    +'<span class="mp-time">'+esc(fmtTime(m?m.receivedDateTime:f.At))+'</span>'
     +'<button class="mp-pv-x" data-act="pvclose" aria-label="閉じる (Esc)" title="閉じる (Esc)">×</button></div>';
-  h+='<div><a class="mp-pv-subj" data-act="outlook" data-imid="'+im+'" title="Outlook で開く">'+esc((m?m.subject:f.Subject)||'(件名なし)')+'</a></div>';
+  h+='<div><a class="mp-pv-subj" data-act="outlook" data-imid="'+im+'" title="Outlook で開く">'+esc((m?m.subject:f.Subj)||'(件名なし)')+'</a></div>';
   if(m){
     var rc=[];
     if((m.toRecipients||[]).length) rc.push('To: '+pvPeople(m.toRecipients));
@@ -2533,29 +2461,28 @@ function pvHead(){
     if(at.length) h+='<div class="mp-pv-meta">添付: '+at.map(function(a){return '<a data-act="outlook" data-imid="'+im+'" title="Outlook で開く">'+esc(a.name)+'</a> ('+fmtSize(a.size)+')';}).join(' · ')+'</div>';
     if(inl) h+='<div class="mp-pv-meta">本文内の画像 '+inl+' 件 (Outlook で表示)</div>';
   }
-  var role=PV.kind==='O'&&S.view==='ALL'?'—':roleJa(f.Role);
-  h+='<div class="mp-pv-meta">'+esc(keyOf(f))+' · '+esc(f.PatternId||'')+' · '+esc(role)
-    +(f.RepliedBy?' · <span class="mp-rep">返信済 '+esc(nm(f.RepliedBy))+' '+esc(fmtTime(f.RepliedAt))+'</span>':'')+'</div>';
+  var k=keyOf(f);   // 3 行目 = 要点 (Summary) + POL・IV
+  if(f.Summary||k) h+='<div class="mp-pv-meta">'+esc(f.Summary||'')+(f.Summary&&k?' · ':'')+esc(k)+'</div>';
   if(PV.gone) h+='<div class="mp-pv-gone">この一覧にはもうありません</div>';
   var dis=PV.gone||PV.busy?' disabled':'',ol='<button class="mp-btn" data-act="outlook" data-imid="'+im+'">Outlook で開く</button>';
   var b=ol;
   if(PV.kind==='O'&&canAct())
-    b='<button class="mp-btn pri" data-act="pvdone"'+dis+'>完了</button>'
-      +'<button class="mp-btn" data-act="flag" data-id="'+esc(PV.id)+'"'+dis+'>'+(f.Flagged?'フラグを外す':'フラグ')+'</button>'+ol
+    b='<button class="mp-btn pri" data-act="pvdone"'+dis+'>済</button>'
+      +'<button class="mp-btn" data-act="pvnu"'+dis+'>急ぎではない</button>'
+      +'<button class="mp-btn" data-act="rsopen" data-id="'+esc(PV.id)+'"'+dis+'>担当違い</button>'+ol
       +'<button class="mp-btn" data-act="pvimg"'+(PV.ext||PV.state!=='ok'?' disabled':'')+'>'+(PV.ext?'外部画像を表示中':'外部画像を表示')+'</button>';
-  else if(PV.kind==='U') b='<button class="mp-take" data-act="take" data-id="'+esc(PV.id)+'"'+dis+'>担当する</button>'+ol;
   h+='<div class="mp-pv-btns">'+b+'</div>';
   hd.innerHTML=h;
 }
-/* その場で「完了」— 確認なし (1 通・本人が押した・当日は戻せる)。終わったら同じ並びの次の行へ、なければ閉じる */
-async function pvDone(){
+/* その場で「済」「急ぎではない」— 確認なし (1 通・本人が押した・今日完了から戻せる)。終わったら同じ並びの次の行へ、なければ閉じる */
+async function pvDone(nu){
   if(PV.kind!=='O'||!canAct()||PV.gone||PV.busy) return;
   var id=PV.id,list=pvList('O'),i=list.findIndex(function(x){return x.id===id;}),next=i>=0&&list[i+1]?list[i+1].id:'';
   PV.busy=true;pvHead();
-  var errs=await completeIds([id]);
+  var errs=await completeIds([id],nu);
   PV.busy=false;
-  if(errs.length) LEENAI.toast('完了にできませんでした: '+errs[0],'danger');
-  else LEENAI.toast('完了にしました (今日完了から戻せます)','ok');
+  if(errs.length) LEENAI.toast((nu?'急ぎではないにできませんでした: ':'済にできませんでした: ')+errs[0],'danger');
+  else LEENAI.toast((nu?'急ぎではない (済) にしました':'済にしました')+' (今日完了から戻せます)','ok');
   await refresh(true);
   if(!pvIs('O',id)){pvHead();return;}
   if(errs.length){pvSync();return;}
@@ -2578,24 +2505,24 @@ function onClick(e){
   var a=el.getAttribute('data-act'),v=el.getAttribute('data-v'),id=el.getAttribute('data-id');
   if(a==='tab'){S.tab=v;S.confirming=false;render();}
   else if(a==='filter'){S.filter=v;S.sel={};S.confirming=false;render();}
-  else if(a==='flag'){doFlag([id]);}
-  else if(a==='flagsel'){flagSelected();}
   else if(a==='askdone'){if(Object.keys(S.sel).some(function(k){return S.sel[k];})){S.confirming=true;render();}}
   else if(a==='canceldone'){S.confirming=false;render();}
   else if(a==='dodone'){completeSelected();}
   else if(a==='outlook'){e.preventDefault();openInOutlook(el.getAttribute('data-imid'));}
-  else if(a==='rsopen'){S.reassign=S.reassign===id?null:id;render();}
+  else if(a==='rsopen'){if(canAct()){S.reassign=S.reassign===id?null:id;render();}}
   else if(a==='rscancel'){S.reassign=null;render();}
   else if(a==='reason'){S.reason=v;render();}
   else if(a==='rsdo'){doReassign(id);}
-  else if(a==='take'){take(id);}
+  else if(a==='rowdone'){completeOne(id,false);}
+  else if(a==='rownu'){completeOne(id,true);}
   else if(a==='restore'){restore(id);}
   else if(a==='wkfold'){W.open[v]=W.open[v]===false;renderWork();}
   else if(a==='pvclose'){pvClose();}
-  else if(a==='pvdone'){pvDone();}
+  else if(a==='pvdone'){pvDone(false);}
+  else if(a==='pvnu'){pvDone(true);}
   else if(a==='pvimg'){PV.ext=true;pvHead();pvBody();}
-  else if(a==='pvreload'){if(PV.f)PV.cache.delete(PV.f.InternetMessageId);pvLoad();}
-  else if(a==='adminpick'){S.view=v;S.adminMode=false;S.tab='open';S.filter='R';S.sel={};refresh();}
+  else if(a==='pvreload'){if(PV.f)PV.cache.delete(PV.f.Imid);pvLoad();}
+  else if(a==='adminpick'){S.view=v;S.adminMode=false;S.tab='open';S.filter='ALL';S.sel={};refresh();}
 }
 function onChange(e){
   var el=e.target,a=el.getAttribute('data-act');
@@ -2612,7 +2539,7 @@ function onChange(e){
 var DV_API='https://orgde512c6f.crm7.dynamics.com/api/data/v9.2';
 var STATUS_PATH='古紙/-. AI 活用/PORTAL/clearance_status.json';
 var WORK_MS=300000;      // 右側は 5 分ごと
-var WK_SI_DAYS=180;      // 書類 ④ は契約日が最近 180 日の契約だけ (形님 決定 2026-10-20)
+var WK_SI_DAYS=180;      // 書類 ④ は契約日が最近 180 日の契約だけ (형님 決定 2026-10-20)
 var WK_CHUNK=15;         // COMPASS は 15 件ずつ or で (CLEARANCE_COMPASS と同じ)
 var WK_SEC=[
   {k:'tsukan',kind:'pol',label:'通関',order:'CUT'},
@@ -2664,7 +2591,7 @@ function wkContractOwner(no,docRows){
   return r?r.staff:'';
 }
 
-/* 条件 (形님 確定 2026-10-20) — raw は COMPASS・状態 JSON を読んだまま。判定だけをするので日付を変えて試験できる */
+/* 条件 (형님 確定 2026-10-20) — raw は COMPASS・状態 JSON を読んだまま。判定だけをするので日付を変えて試験できる */
 function buildWork(raw,now,polRows,docRows){
   var D=wkDates(now),rows=[],st=raw.status||{},rec=st.records||{},shp=st.shipping||{},cot=st.cotecna||{};
   var sp=function(iv){return shp[iv]||{dep:'未',furikomi:'未',fd_date:''};};
@@ -2882,8 +2809,8 @@ return {mount:mount,unmount:unmount,refresh:refresh,_S:S,_W:W,_buildWork:buildWo
 LEENAI.init({
   sys:'PORTAL',
   name:'今日の作業',
-  version:'4.11',
-  date:'2026-11-26',
+  version:'4.12',
+  date:'2026-12-22',
   desc:'通関・COTECNA・船積書類 作業管理',
   onReady:startTool,
   graphScopes:['Mail.ReadWrite','Sites.ReadWrite.All'],   // v4.4: 📧 メール (MailPortal) — 初回ログイン時に同意
